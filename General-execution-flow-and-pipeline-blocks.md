@@ -1,29 +1,3 @@
-## Repository structure:
-```
-project
-│
-└─── scripts
-│   │   main_controller.py
-|   |   
-│   └─── pipeline blocks
-|   |   |   event_matching.py
-|   |   |   quality_checking.py
-|   |   |   feature_extraction.py
-|   |   |   model_training.py
-|   |   |   ...
-│   │
-│   └─── utils
-│   │
-│   └─── unused
-│   
-└─── data pickles
-│   └─── patient_info
-│   └─── unusable_data
-│   └─── patient_matrix
-│   └─── feature_extraction
-```
-
-
 ## General execution structure and flow:
 The pipeline is run through the `scripts\main_controller` python file, shown in green in the system flowchart diagram below. This sets global parameters
 specifying a particular experimental configuration and subsequently executes the pipeline stages (blue modules) sequentially by calling functions from the corresponding scripts in the `scripts\pipeline_blocks` folders. The `scripts\utils` folder contains helper scripts/functions which are used in several points in the pipeline. The `scripts\unused` folder contains outdated files. Also shown in the diagram is a summary of the processes of each pipeline stage as well as access points of the dataset.
