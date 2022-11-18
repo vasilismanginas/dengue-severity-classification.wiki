@@ -1,6 +1,3 @@
-## General execution flow:
-The pipeline is run through the `main_controller` python file located in the `scripts` folder. This goes through the pipeline stages sequentially by calling functions from the corresponding scripts in the `scripts\pipeline_blocks` folders. The `scripts\utils` folder contains helper scripts/functions which are used in several points in the pipeline. The `scripts\unused` folder contains outdated files.
-
 ## Repository structure:
 ```
 project
@@ -25,6 +22,17 @@ project
 │   └─── patient_matrix
 │   └─── feature_extraction
 ```
+
+
+## General execution structure and flow:
+The pipeline is run through the `scripts\main_controller` python file, shown in green in the system flowchart diagram below. This sets global parameters
+specifying a particular experimental configuration and subsequently executes the pipeline stages (blue modules) sequentially by calling functions from the corresponding scripts in the `scripts\pipeline_blocks` folders. The `scripts\utils` folder contains helper scripts/functions which are used in several points in the pipeline. The `scripts\unused` folder contains outdated files. Also shown in the diagram is a summary of the processes of each pipeline stage as well as access points of the dataset.
+
+
+<p align="center">
+  <img src="https://github.com/vasilismanginas/dengue-severity-classification/blob/main/wiki_images/system_flowchart.png" alt="drawing" width="800" />
+</p>
+
 
 ## Pipeline blocks:
 - **Quality analysis:** This refers to quality analysis on the patient PPG data that occurs asynchronously / prior to running the pipeline. For each patient, the process includes iterating through the entire PPG signal and noting which segments are unusable from a quality perspective (i.e. the SQIs for an unusable segment are worse than specified threshold values). Thus, for each patient, the process creates a list of the starting times of poor-quality segments. The motivation behind this procedure is that because of the availability of this information, when running the pipeline and examining whether a particular segment of interest for a patient is of acceptable quality, a simple lookup of that patient's unusable data is sufficient to decide whether that segment can be used without repeating quality analysis of the same segments each time the pipeline is ran.
