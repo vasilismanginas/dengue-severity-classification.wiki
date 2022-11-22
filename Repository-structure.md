@@ -17,5 +17,3 @@ project
 │   
 └─── data pickles
 ```
-
-**IMPORTANT:** Due to time constraints of the project the ```baseline-models``` branch was never merged into ```main```. For this reason, ```main``` currently utilizes only CNN models, while the remaining machine learning models (decision tree, random forest, SVM, and MLP models) are implemented only in the ```baseline-models``` branch.
